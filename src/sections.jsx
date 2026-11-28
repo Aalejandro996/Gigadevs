@@ -63,7 +63,7 @@ export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
       <Tile className="tile-brand" style={{ '--glow': '#87e64b' }} d={0}
         eyebrow={<img src="/contax-icon.png" alt="" width={56} height={56} className="rounded-2xl shadow-lg" />}
         title="Contax" sub={<>Tu empresa en orden. <span className="text-[#87e64b]">Tu fisco al día.</span></>}
-        links={<><a href={erpDemo} target="_blank" rel="noopener noreferrer" className="chev text-[#87e64b]">Probar gratis 72 h</a><a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="chev text-white">Conocer Contax</a></>}>
+        links={<><a href={erpDemo} target="_blank" rel="noopener noreferrer" className="chev text-[#87e64b]">Probar gratis 15 días</a><a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="chev text-white">Conocer Contax</a></>}>
         <div className="lg-panel text-gray-900 rounded-t-[2rem] p-6 text-left">
           <div className="flex justify-between items-start gap-2"><span className="text-sm font-semibold text-gray-500">Factura A00000128</span><span className="text-[10px] font-bold border-2 border-gray-900 rounded-md px-1.5">Control 00-00000128</span></div>
           <div className="text-3xl font-black my-2">Bs. 4.234,00</div>
@@ -305,7 +305,7 @@ export const FAQS = [
   ['¿Trabajan con negocios fuera de Venezuela?', 'Sí. Trabajamos a distancia con clientes de Venezuela y otros países de Latinoamérica.'],
   ['¿Qué es Quincena VE?', 'Es nuestra app gratis de finanzas personales para quien cobra por quincena o por semana: registra gastos en dólares y moneda local con la tasa del día, controla pagos y deudas, y muestra cuánto te queda hasta el próximo cobro. Funciona en la web y en Android.'],
   ['¿Quincena VE sirve para mi negocio?', 'Sí. Con Quincena VE para tu negocio, gratis, anotas ventas en bolívares y dólares con la tasa del día, el fiado de tus clientes, los gastos del negocio y el cierre de caja, aparte de tu quincena personal. Negocio Plus (inventario, recibos, Excel para el contador y vendedores) es un plan de pago. Quincena VE no emite facturas fiscales.'],
-  ['¿Qué es Contax?', 'Contax® (antes «ERP») es nuestra plataforma web de gestión empresarial: facturación según la Providencia SNAT/2011/00071 en bolívares o divisas con la tasa BCV, contabilidad VEN-NIF, libros de compras y ventas que cuadran con la contabilidad, órdenes de compra, inventario, cuentas por cobrar y pagar, y un bot de WhatsApp que toma pedidos y lee órdenes de compra en PDF. Migra tus datos desde Galac, Profit Plus o Excel. Elige solo los módulos que usas y te enviamos una cotización a tu medida; pruébalo gratis 72 horas.'],
+  ['¿Qué es Contax?', 'Contax® es la marca del ERP web de gestión empresarial de Gigadevs: facturación en bolívares o divisas con la tasa BCV, contabilidad VEN-NIF, libros de compras y ventas, órdenes de compra, inventario, cuentas por cobrar y pagar, y un bot de WhatsApp que toma pedidos y lee órdenes de compra en PDF. La Providencia SNAT/2026/00093 es la actualización normativa más reciente y tiene prevista su entrada en vigor el 19 de abril de 2027; Contax está revisando los ajustes necesarios para esa fecha. Migra tus datos desde Galac, Profit Plus o Excel y prueba los módulos que necesitas gratis por 15 días.'],
   ['¿Qué es Criteriseg?', 'Es nuestro Sistema Integral de Control y Auditoría para contralorías y unidades de auditoría interna: gestiona auditorías administrativas, financieras y de sistemas, redacta los hallazgos con su propio motor de reglas y lleva el informe final por la aprobación del Jefe, el Gerente y el Contralor hasta la firma electrónica. Se instala en la infraestructura de tu organización; escríbenos para una demostración.'],
   ['¿Cómo entro a mi cuenta de Quincena VE?', 'Desde el botón "Entrar a Quincena VE" de esta página o directamente en la app de Android. Si aún no tienes cuenta, puedes crearla gratis.'],
 ];
@@ -458,7 +458,7 @@ export const SurtiaSection = ({ demoHref, onCotizar }) => (
 );
 
 // Contax® (antes «ERP») es un producto PRIVADO de Gigadevs: aquí solo se presenta. Sin enlaces a la plataforma, al repositorio
-// ni a ninguna API; quien se interese pide la demo de 72 h, una demostración o una cotización.
+// ni a ninguna API; quien se interese pide una demo de 15 días, una demostración o una cotización.
 const CONTAX_PLANES = [
   ['Contax Contable', 'Contabilidad VEN-NIF, ISLR, retenciones, libros fiscales, administración y auditoría.'],
   ['Cash', 'Facturación con número de control, notas de crédito y débito, cobros e inventario.'],
@@ -470,11 +470,16 @@ const CONTAX_NOVEDADES = [
   [FileSpreadsheet, 'Trae tus datos', 'Migra clientes, proveedores, inventario y saldos desde Galac, Profit Plus o Excel. Tú validas antes de cargar.'],
   [MessagesSquare, 'Vende por WhatsApp', 'Un bot atiende a tus clientes: catálogo y pedidos. Si te envían su orden de compra en PDF, la lee y te deja la factura lista.'],
   [BarChart3, 'Libros que cuadran', 'Ventas, compras, inventario y cuentas por cobrar y pagar contra la contabilidad, con un clic para contabilizar lo pendiente.'],
-  [ShieldCheck, 'Pruébalo 72 horas', 'Demo gratis de Facturación e Inventario, sin tarjeta. Si te gusta, te cotizamos tu licencia en USDT o bolívares.'],
+  [ShieldCheck, 'Pruébalo 15 días', 'Demo gratis de Facturación e Inventario, sin tarjeta. Si te gusta, te cotizamos tu licencia en USDT o bolívares.'],
   [Receipt, 'Facturas de proveedores', 'Registra facturas y notas de tus proveedores con su cuenta contable, retenciones de IVA e ISLR y el comprobante por correo. Ves el asiento antes de contabilizar.'],
   [Users, 'Ficha de clientes y proveedores', 'Código, condición de pago, vendedor, cuenta contable y las retenciones que aplican a cada uno, según el Decreto 1.808.'],
   [ClipboardCheck, 'Reportes y consultas', 'Retenciones de IVA e ISLR en ventas, cuentas por cobrar por cliente o por vendedor con antigüedad, mayor analítico y estados financieros por mes.'],
   [PenLine, 'Asientos manuales', 'Apertura, conciliación, reclasificación, provisiones o depreciación, con número correlativo y reverso cuando haga falta.'],
+];
+const CONTAX_PROXIMAS = [
+  [Smartphone, 'APK para vendedores en ruta', 'En definición: cada empresa descargará la app Android de su rubro y asignará vendedores con una vista y permisos predefinidos. Consultarán inventario comprometido, crédito por taller o tienda y capturarán pedidos en la calle.'],
+  [ShieldCheck, 'Continuidad ante cortes', 'En definición: flujo para registrar comprobantes físicos de contingencia y sincronizarlos al volver la conexión, más consulta local de precios e inventario básico durante cortes breves.'],
+  [Package, 'Planes para distribución', 'En definición: paquetes de alto volumen con más holgura o tarifas preferenciales para Guías de Despacho y Notas de Crédito por devolución de repuestos.'],
 ];
 
 export const ErpSection = ({ demoHref, onCotizar }) => (
@@ -484,7 +489,7 @@ export const ErpSection = ({ demoHref, onCotizar }) => (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 reveal">
           <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-xs font-semibold text-[#c9f5a8]">
-            Producto propio de Gigadevs · Antes «ERP» · Para empresas
+            ERP de Gigadevs · Marca Contax® · Para empresas
           </span>
           <div className="flex items-center gap-4 mt-4 mb-3">
             <img src="/contax-icon.png" alt="" width={48} height={48} className="rounded-2xl shadow-lg" />
@@ -495,13 +500,13 @@ export const ErpSection = ({ demoHref, onCotizar }) => (
           </div>
           <p className="text-xl md:text-3xl font-semibold text-white mb-3 leading-snug">Facturación, contabilidad, compras e inventario según la normativa venezolana. En la web y por WhatsApp.</p>
           <p className="text-gray-300 leading-relaxed mb-5 max-w-2xl">
-            Facturas con el número de control de tu imprenta digital (Providencia SNAT/2024/000102 y, desde el 19 de abril de 2027, SNAT/2026/00093), en bolívares o divisas con la tasa BCV del día e IVA e IGTF calculados.
+            Contax está revisando los ajustes necesarios para la Providencia SNAT/2026/00093, la actualización normativa más reciente, cuya entrada en vigor está prevista para el 19 de abril de 2027. El ERP emite facturas con número de control de tu imprenta digital, en bolívares o divisas con la tasa BCV del día e IVA e IGTF calculados.
             Libros de compras y ventas que cuadran con la contabilidad VEN-NIF, órdenes de compra, cuentas por cobrar y pagar, auditoría financiera y un bot
             de WhatsApp que toma pedidos. Cada empresa trabaja aislada y segura, y paga solo por los módulos que usa.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a href={demoHref} target="_blank" rel="noopener noreferrer" className="pill bg-[#87e64b] text-[#1a4200] hover:bg-[#7ad63f] shadow-xl">
-              <MessagesSquare size={20} /> Probar gratis 72 horas
+              <MessagesSquare size={20} /> Probar gratis 15 días
             </a>
             <a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="pill border border-white/40 text-white hover:bg-white/10">
               Conocer Contax <ArrowRight size={18} />
@@ -512,9 +517,20 @@ export const ErpSection = ({ demoHref, onCotizar }) => (
           </div>
         </div>
       </div>
-      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Lo nuevo de Contax</h3>
+      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Capacidades actuales del ERP</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {CONTAX_NOVEDADES.map(([Icono, t, d], i) => (
+          <div key={t} className="reveal tile bg-white/5 border border-white/15 rounded-3xl p-6" style={{ '--d': `${i * 70}ms` }}>
+            <Icono size={26} className="text-[#87e64b] mb-3" />
+            <h4 className="font-bold mb-1.5 text-white">{t}</h4>
+            <p className="text-gray-300 text-sm leading-relaxed">{d}</p>
+          </div>
+        ))}
+      </div>
+      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Próximas capacidades para distribución</h3>
+      <p className="text-gray-300 leading-relaxed mb-5 max-w-3xl">Estas propuestas están en definición dentro de la fase inicial del roadmap; se anunciarán cuando estén implementadas.</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {CONTAX_PROXIMAS.map(([Icono, t, d], i) => (
           <div key={t} className="reveal tile bg-white/5 border border-white/15 rounded-3xl p-6" style={{ '--d': `${i * 70}ms` }}>
             <Icono size={26} className="text-[#87e64b] mb-3" />
             <h4 className="font-bold mb-1.5 text-white">{t}</h4>
