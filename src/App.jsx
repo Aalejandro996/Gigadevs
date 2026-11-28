@@ -373,7 +373,7 @@ const App = () => {
 
         {/* --- PRODUCTOS: mosaico como la portada de apple.com --- */}
         <ProductTiles
-          erpDemo={waLink('Hola Gigadevs Corp 👋 Quiero probar Contax gratis 72 horas (facturación e inventario).')}
+          erpDemo={waLink('Hola Gigadevs Corp 👋 Quiero probar Contax gratis 15 días (facturación e inventario).')}
           criterisegDemo={waLink('Hola Gigadevs Corp 👋 Quiero una demostración de Criteriseg, el sistema de control y auditoría.')}
           go={scrollToSection}
         />
