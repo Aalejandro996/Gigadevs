@@ -65,9 +65,10 @@ export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
         title="Contax" sub={<>Tu empresa en orden. <span className="text-[#87e64b]">Tu fisco al día.</span></>}
         links={<><a href={erpDemo} target="_blank" rel="noopener noreferrer" className="chev text-[#87e64b]">Probar gratis 15 días</a><a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="chev text-white">Conocer Contax</a></>}>
         <div className="lg-panel text-gray-900 rounded-t-[2rem] p-6 text-left">
-          <div className="flex justify-between items-start gap-2"><span className="text-sm font-semibold text-gray-500">Factura A00000128</span><span className="text-[10px] font-bold border-2 border-gray-900 rounded-md px-1.5">Control 00-00000128</span></div>
-          <div className="text-3xl font-black my-2">Bs. 4.234,00</div>
-          {[['IVA 16 %', 'Bs. 584,00'], ['IGTF 3 % (divisas)', 'Bs. 109,50']].map(([k, v]) => <div key={k} className="flex justify-between py-2 border-t border-gray-100 text-sm"><span>{k}</span><strong>{v}</strong></div>)}
+          <div className="flex items-center gap-2 text-sm font-bold text-[#1a4200]"><BarChart3 size={20} aria-hidden="true" /> Gestión empresarial integral</div>
+          <div className="text-xl font-black my-2">Más que facturación</div>
+          {['Contabilidad, tesorería y órdenes de pago', 'Inventario, manufactura y nómina', 'Análisis financiero y Contax AI'].map(t => <div key={t} className="flex items-start gap-2 py-2 border-t border-gray-100 text-sm"><CheckCircle size={16} className="text-[#1a4200] flex-shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></div>)}
+          <p className="text-xs text-gray-600 pt-2">Novedades en validación. Consulta disponibilidad por plan.</p>
         </div>
       </Tile>
 
@@ -477,6 +478,8 @@ const CONTAX_NOVEDADES = [
   [PenLine, 'Asientos manuales', 'Apertura, conciliación, reclasificación, provisiones o depreciación, con número correlativo y reverso cuando haga falta.'],
 ];
 const CONTAX_PROXIMAS = [
+  [Sparkles, 'Gemini en Contax AI', 'Integración incorporada al código, aún en validación técnica de consultas, tiempos de respuesta y permisos.'],
+  [BarChart3, 'Tendencias comerciales', 'En desarrollo: análisis de facturación histórica, productos y clientes.'],
   [Smartphone, 'APK para vendedores en ruta', 'En definición: cada empresa descargará la app Android de su rubro y asignará vendedores con una vista y permisos predefinidos. Consultarán inventario comprometido, crédito por taller o tienda y capturarán pedidos en la calle.'],
   [ShieldCheck, 'Continuidad ante cortes', 'En definición: flujo para registrar comprobantes físicos de contingencia y sincronizarlos al volver la conexión, más consulta local de precios e inventario básico durante cortes breves.'],
   [Package, 'Planes para distribución', 'En definición: paquetes de alto volumen con más holgura o tarifas preferenciales para Guías de Despacho y Notas de Crédito por devolución de repuestos.'],
@@ -527,8 +530,15 @@ export const ErpSection = ({ demoHref, onCotizar }) => (
           </div>
         ))}
       </div>
-      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Próximas capacidades para distribución</h3>
-      <p className="text-gray-300 leading-relaxed mb-5 max-w-3xl">Estas propuestas están en definición dentro de la fase inicial del roadmap; se anunciarán cuando estén implementadas.</p>
+      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Novedades integradas · En validación</h3>
+      <p className="text-gray-300 leading-relaxed mb-5">Solicita una demostración para confirmar el alcance disponible por plan y permisos.</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {[[BarChart3, 'Análisis financiero', 'Resultado, margen, cartera vencida y rentabilidad con costos históricos.'], [CalendarCheck, 'Tesorería', 'Vencimientos y escenarios de caja de 7, 30 y 90 días.'], [HandCoins, 'Órdenes de pago', 'Revisión, autorización y registro contable; no ejecuta transferencias.'], [Building2, 'Manufactura y suministro', 'Producción, centros de trabajo, embarques y costos de importación.'], [Users, 'Nómina empresarial', 'Procesamiento por lotes y varias sedes, con revisión independiente.'], [Package, 'Cobertura de inventario', 'Estimaciones y sugerencias de reposición con historial suficiente.'], [Sparkles, 'Contax AI', 'Consultas locales autorizadas, con fuentes y límites explícitos.']].map(([Icono,t,d]) => (
+          <div key={t} className="tile bg-white/5 border border-white/15 rounded-3xl p-6"><Icono size={26} className="text-[#87e64b] mb-3" aria-hidden="true" /><h4 className="font-bold mb-1.5 text-white">{t}</h4><p className="text-gray-300 text-sm leading-relaxed">{d}</p></div>
+        ))}
+      </div>
+      <h3 className="text-2xl md:text-3xl font-bold mt-14 mb-5 reveal">Próximas capacidades e inteligencia comercial</h3>
+      <p className="text-gray-300 leading-relaxed mb-5 max-w-3xl">Estas capacidades están en desarrollo o validación técnica; se anunciarán como disponibles después de confirmar pruebas y despliegue.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {CONTAX_PROXIMAS.map(([Icono, t, d], i) => (
           <div key={t} className="reveal tile bg-white/5 border border-white/15 rounded-3xl p-6" style={{ '--d': `${i * 70}ms` }}>
