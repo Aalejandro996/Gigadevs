@@ -1,0 +1,50 @@
+name: Validar campaña Contax diciembre
+on:
+  push:
+    branches: [marketing/contax-diciembre-2026]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exportar PNG y comprobar dimensiones
+        run: |
+          python -m pip install 'CairoSVG==2.8.2' 'Pillow==11.3.0'
+          python - <<'PY'
+          import pathlib, re, shutil
+          import cairosvg
+          from PIL import Image
+          root = pathlib.Path('public/marketing/campana-dic-2026')
+          out = pathlib.Path('campana-contax-png')
+          out.mkdir()
+          svgs = sorted(root.glob('*.svg'))
+          assert len(svgs) == 8
+          for svg in svgs:
+              source = svg.read_text()
+              source = source.replace('xmlns="http://www.w3.org/2000/svg"', 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"', 1)
+              source = source.replace('<image href=', '<image xlink:href=')
+              dest = out / (svg.stem + '.png')
+              cairosvg.svg2png(bytestring=source.encode(), write_to=str(dest), output_width=1080, output_height=1080, unsafe=False)
+              with Image.open(dest) as im:
+                  assert im.size == (1080, 1080)
+                  assert len(im.getcolors(1080*1080)) > 100
+              print(dest, dest.stat().st_size)
+          shutil.copyfile(root / 'PUBLICACIONES.md', out / 'PUBLICACIONES.md')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contax-diciembre-2026-png
+          path: campana-contax-png/
+          retention-days: 30
+          if-no-files-found: error
