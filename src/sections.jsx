@@ -36,8 +36,8 @@ export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
           <p className="text-lg md:text-xl mt-4">Organiza tus ingresos, pagos y metas en dólares y bolívares. Ve cuánto puedes gastar hasta el próximo cobro.</p>
           <p className="text-sm text-[#DCE8E6] mt-3">Si usabas Quincena VE, entra con la misma cuenta.</p>
           <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-5">
-            <a href="https://quincena.gigadevscorp.com/app?utm_source=gigadevscorp&utm_medium=referral&utm_campaign=contax_persona" className="pill bg-[#16C79A] text-[#0B2530] hover:brightness-110">Entrar a Contax Persona</a>
-            <a href="https://quincena.gigadevscorp.com/esencial" className="pill border border-white/60 text-white hover:bg-white/10">Ver Contax Esencial</a>
+            <a href="https://persona.gigadevscorp.com/app?utm_source=gigadevscorp&utm_medium=referral&utm_campaign=contax_persona" className="pill bg-[#16C79A] text-[#0B2530] hover:brightness-110">Entrar a Contax Persona</a>
+            <a href="https://persona.gigadevscorp.com/esencial" className="pill border border-white/60 text-white hover:bg-white/10">Ver Contax Esencial</a>
           </div>
         </div>
       </article>
