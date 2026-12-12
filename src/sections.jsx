@@ -1,13 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { CheckCircle, ArrowRight, LogIn, UserPlus, Smartphone, Wallet, HandCoins, CalendarCheck, PiggyBank, MessagesSquare, ClipboardList, Wrench, LifeBuoy, Store, Briefcase, Stethoscope, Rocket, ChevronDown, Building2, Landmark, ServerCog, Sparkles, FileSignature, Workflow, History, ShieldCheck, BarChart3, ClipboardCheck, PenLine, Receipt, Package, FileSpreadsheet, Users } from 'lucide-react';
-
-// Quincena VE es el producto propio de Gigadevs. Los enlaces llevan utm para que Quincena VE sepa cuántas cuentas llegan desde aquí.
-export const QUINCENA_URL = 'https://quincena.gigadevscorp.com';
-export const quincenaLink = (path = '/', campaign = 'web') => `${QUINCENA_URL}${path}${path.includes('?') ? '&' : '?'}utm_source=gigadevs&utm_campaign=${campaign}`;
-
-const QuincenaIcon = ({ size = 56 }) => (
-  <img src="/quincena-icon.png" alt="" width={size} height={size} className="rounded-2xl shadow-lg mx-auto block" />
-);
+import { CheckCircle, ArrowRight, Smartphone, HandCoins, CalendarCheck, MessagesSquare, ClipboardList, Wrench, LifeBuoy, ChevronDown, Building2, Landmark, ServerCog, Sparkles, FileSignature, Workflow, History, ShieldCheck, BarChart3, ClipboardCheck, PenLine, Receipt, Package, FileSpreadsheet, Users, HardHat, Hammer, Construction } from 'lucide-react';
 
 // Surtia™: asistente de ventas por WhatsApp (producto propio). Marca ™ hasta el registro ante el SAPI.
 const SurtiaMark = ({ size = 56 }) => (
@@ -37,28 +29,20 @@ const Tile = ({ className = '', style = {}, eyebrow, title, sub, children, links
 export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
   <section id="productos" className="bg-white p-3 md:p-4" aria-label="Nuestros productos">
     <div className="rail md:grid-cols-2 gap-3 md:gap-4">
-      <Tile className="tile-brand" style={{ '--glow': '#F5C518' }} d={0}
-        eyebrow={<img src="/quincena-icon.png" alt="" width={56} height={56} className="rounded-2xl shadow-lg" />}
-        title="Quincena VE" sub="Tu quincena, en dólares y en bolívares. Gratis."
-        links={<><a href={quincenaLink('/app', 'tile') + '#registro'} className="chev text-white">Crear cuenta gratis</a><a href={quincenaLink('/', 'tile-info')} target="_blank" rel="noopener noreferrer" className="chev text-[#F5C518]">Más información</a></>}>
-        <div className="lg-panel text-gray-900 rounded-t-[2rem] p-6 text-left">
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500">Hoy puedes gastar</div>
-          <div className="text-4xl font-black my-1 text-[#0B2347]">$9,85</div>
-          <div className="h-2.5 rounded-full bg-slate-200 overflow-hidden mb-2"><div className="h-full w-[62%] bg-gradient-to-r from-[#2E9A5E] to-[#57C08A]"></div></div>
-          {[['Te queda esta quincena', '$148,20'], ['Alquiler · fijo', '$120,00']].map(([k, v]) => <div key={k} className="flex justify-between py-2 border-t border-gray-100 text-sm"><span>{k}</span><strong>{v}</strong></div>)}
+      <article className="reveal tile tile-brand md:col-span-2 relative overflow-hidden rounded-[2rem] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 px-5 py-10 text-center md:text-left" style={{ '--glow': '#87e64b' }}>
+        <div>
+          <h3 className="display text-3xl md:text-4xl">Contax <span className="text-[#87e64b]">Persona</span></h3>
+          <p className="display text-3xl md:text-5xl max-w-md mt-4">Estamos trabajando en algo nuevo.</p>
         </div>
-      </Tile>
-
-      <Tile className="tile-brand claro" style={{ '--glow': '#9CC8E0' }} dark={false} d={90}
-        eyebrow={<div className="flex flex-col items-center gap-2"><img src="/quincena-negocio-icon.png" alt="" width={56} height={56} className="rounded-2xl shadow-lg" /><span className="text-xs font-bold uppercase tracking-widest bg-[#F5C518] text-[#0B2347] px-3 py-1 rounded-full">Nuevo</span></div>}
-        title="Quincena Mi negocio" sub="Ventas, fiado y caja en $ y en Bs. Gratis."
-        links={<><a href={quincenaLink('/app', 'tile-negocio') + '#negocio'} className="chev text-[#2F4A9A]">Crear la cuenta del negocio</a><a href={quincenaLink('/', 'tile-negocio-info') + '#negocio'} target="_blank" rel="noopener noreferrer" className="chev text-[#0B2347]">Más información</a></>}>
-        <div className="lg-panel text-gray-900 rounded-t-[2rem] p-6 text-left">
-          <div className="flex justify-between items-center"><span className="text-sm font-semibold text-gray-500">Vendiste hoy</span><span className="text-xs font-bold bg-[#F5C518] text-[#0B2347] px-2 py-0.5 rounded-full">Hoy</span></div>
-          <div className="text-4xl font-black my-1 text-[#0B2347]">$128,50</div>
-          {[['Pago móvil', '$65,00', ''], ['Fiado · María', '$12,00', 'text-orange-600']].map(([k, v, c]) => <div key={k} className="flex justify-between py-2 border-t border-gray-100 text-sm"><span>{k}</span><strong className={c}>{v}</strong></div>)}
+        <div className="relative w-56 h-48 shrink-0" role="img" aria-label="El logo de Contax Persona con casco y martillo en una obra">
+          <Building2 className="absolute bottom-3 left-0 text-white/20" size={130} strokeWidth={1} />
+          <img src="/contax-icon.svg" alt="" width={100} height={100} className="absolute left-14 bottom-6 -rotate-6 shadow-xl rounded-3xl" />
+          <HardHat className="absolute left-10 top-0 -rotate-6 text-amber-300 fill-amber-500" size={112} strokeWidth={1.4} />
+          <Hammer className="absolute right-3 bottom-16 text-white fill-slate-500 -rotate-12" size={66} />
+          <Construction className="absolute bottom-0 right-0 text-amber-300 fill-slate-900" size={68} />
+          <div className="absolute bottom-0 inset-x-0 h-1 rounded-full bg-white/30" />
         </div>
-      </Tile>
+      </article>
 
       <Tile className="tile-brand" style={{ '--glow': '#87e64b' }} d={0}
         eyebrow={<img src="/contax-icon.png" alt="" width={56} height={56} className="rounded-2xl shadow-lg" />}
@@ -171,102 +155,6 @@ export const Statement = () => {
   );
 };
 
-const NEGOCIO = [
-  [Receipt, 'Ventas con la tasa del día', 'Anota cada venta en bolívares o dólares y mira cuánto vendiste hoy.'],
-  [HandCoins, 'Fiado sin olvidos', 'Quién te debe, cuánto y desde cuándo, con recordatorio por WhatsApp.'],
-  [Wallet, 'Caja y ganancia', 'Cierra la caja al final del día y mira tu ganancia del mes en dólares.'],
-];
-const NEGOCIO_PLUS = [[Package, 'Productos con inventario'], [Receipt, 'Recibos para WhatsApp'], [FileSpreadsheet, 'Excel para tu contador'], [Users, 'Vendedores desde su teléfono']];
-
-export const QuincenaSection = () => (
-  <section id="quincena" style={{ '--glow': '#F5C518' }} className="py-10 md:py-14 tile-brand text-white relative overflow-hidden" aria-labelledby="t-quincena">
-    <div className="absolute -top-40 -right-40 w-[520px] h-[520px] bg-white/5 rounded-full"></div>
-    <div className="container mx-auto px-4 relative z-10">
-      <div className="text-center max-w-4xl mx-auto mb-10 reveal">
-        <QuincenaIcon size={72} />
-        <p className="eyebrow text-[#F5C518] mt-5 mb-3">Producto propio de Gigadevs · Gratis · Web y Android</p>
-        <h2 id="t-quincena" className="display text-5xl md:text-7xl">Quincena <span className="text-[#F5C518]">VE</span></h2>
-        <p className="text-xl md:text-3xl font-semibold text-slate-200 mt-4 leading-snug">Para tu quincena. Tu dinero en orden, todos los días.</p>
-      </div>
-
-      {/* Personal */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-7 reveal">
-          <p className="eyebrow text-[#F5C518] mb-2">Personal</p>
-          <h3 className="display text-3xl md:text-5xl mb-4">Controla tu quincena, en dólares y en bolívares.</h3>
-          <p className="text-slate-200 text-lg leading-relaxed mb-6 max-w-2xl">
-            Para quien cobra cada 15 días o cada semana: gastos en dólares o moneda local con la tasa del día, pagos, deudas y cuánto te queda
-            hasta el próximo cobro. En Venezuela, Colombia, Chile, Perú, México y Argentina.
-          </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-slate-100 mb-7">
-            {[[Wallet, 'Dólares y moneda local con la tasa del día'], [CalendarCheck, 'Pagos fijos con avisos antes de vencer'], [HandCoins, 'Lleva la cuenta de quién te debe'], [PiggyBank, 'Plan para salir de deudas'], [Smartphone, 'Web y app para Android'], [CheckCircle, 'Sin publicidad: tus datos son solo tuyos']].map(([Icon, x]) => (
-              <li key={x} className="flex items-start gap-2"><Icon size={18} className="text-[#F5C518] flex-shrink-0 mt-0.5" /> {x}</li>
-            ))}
-          </ul>
-          <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-            <a href={quincenaLink('/app', 'registro') + '#registro'} className="pill bg-[#F5C518] text-[#0B2347] hover:brightness-105 shadow-xl"><UserPlus size={20} /> Crear cuenta gratis</a>
-            <a href={quincenaLink('/app', 'entrar')} className="pill border border-white/50 text-white hover:bg-white/10"><LogIn size={20} /> Entrar a Quincena VE</a>
-            <a href={quincenaLink('/', 'conocer')} className="chev text-white px-2">Conocer más</a>
-          </div>
-        </div>
-        <div className="lg:col-span-5 reveal" style={{ '--d': '120ms' }} aria-hidden="true">
-          <div className="lg-panel text-[#0B2347] rounded-[2rem] p-6 max-w-sm mx-auto">
-            <div className="text-xs font-bold uppercase tracking-widest text-slate-500">Hoy puedes gastar</div>
-            <div className="text-5xl font-black my-1">$9,85</div>
-            <div className="h-2.5 rounded-full bg-slate-200 overflow-hidden mb-4"><div className="h-full w-[62%] bg-gradient-to-r from-[#2E9A5E] to-[#57C08A]"></div></div>
-            <div className="grid grid-cols-2 gap-3 mb-3">
-              <div className="bg-white/80 rounded-2xl p-3"><div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Te queda</div><div className="text-xl font-black text-[#2E9A5E]">$148,20</div></div>
-              <div className="bg-white/80 rounded-2xl p-3"><div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Por pagar</div><div className="text-xl font-black text-[#C8192F]">$120,00</div></div>
-            </div>
-            {[['Alquiler', '$120,00', 'Pronto', 'bg-[#FFF3C4] text-[#7A5A00]'], ['Fondo de emergencia', '48 %', 'Ahorro', 'bg-[#E3F1EA] text-[#1D6B44]']].map(([k, v, t, c]) => (
-              <div key={k} className="flex items-center justify-between gap-3 py-2 border-t border-slate-200 text-sm"><span>{k}</span><span className="flex items-center gap-2"><strong>{v}</strong><span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${c}`}>{t}</span></span></div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Negocio */}
-      <div id="quincena-negocio" className="mt-20 md:mt-28 bg-white text-[#0B2347] rounded-[2.5rem] p-6 md:p-12 shadow-2xl scroll-mt-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 reveal">
-            <div className="flex items-center gap-3"><img src="/quincena-negocio-icon.png" alt="" width={56} height={56} className="rounded-2xl shadow-lg" /><span className="text-xs font-bold uppercase tracking-widest bg-[#F5C518] text-[#0B2347] px-3 py-1 rounded-full">Nuevo · Ya disponible</span></div>
-            <h3 className="display text-3xl md:text-5xl mt-4 mb-4">Quincena Mi negocio.</h3>
-            <p className="text-lg text-slate-600 leading-relaxed mb-6">
-              Ventas, fiado y caja en $ y en Bs. Para bodegas, comida, belleza, venta por Instagram y cualquier emprendimiento que cobra por pago móvil,
-              en efectivo o en dólares. Va aparte de tu quincena personal, en la misma cuenta. <strong>Gratis.</strong>
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-              {NEGOCIO.map(([Icon, x, dd], i) => (
-                <div key={x} className="reveal bg-[#EEF3FB] rounded-2xl p-4" style={{ '--d': `${i * 90}ms` }}>
-                  <Icon size={22} className="text-[#2F4A9A] mb-2" />
-                  <div className="font-bold mb-1">{x}</div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{dd}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-sm text-slate-600 mb-6"><strong>¿Necesitas más?</strong> Negocio Plus (inventario, recibos, Excel para tu contador y vendedores) se pide por WhatsApp.</p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-              <a href={quincenaLink('/app', 'negocio') + '#negocio'} className="pill bg-[#0B2347] text-white hover:bg-[#163A73] shadow-lg"><Store size={20} /> Crear la cuenta de mi negocio</a>
-              <span className="text-sm text-slate-500">¿Ya usas la app? Actívalo en <strong>Más › Mi negocio</strong>.</span>
-            </div>
-            <p className="text-xs text-slate-500 mt-4">Quincena VE lleva tus cuentas; no emite facturas fiscales. Para facturar según el SENIAT, mira Contax.</p>
-          </div>
-          <div className="lg:col-span-5 reveal" style={{ '--d': '120ms' }} aria-hidden="true">
-            <div className="rounded-[2rem] p-6 max-w-sm mx-auto text-white shadow-2xl" style={{ background: 'radial-gradient(80% 60% at 50% 0%, rgba(245,197,24,.22), transparent 70%), linear-gradient(180deg,#102c58,#0B2347)' }}>
-              <div className="flex items-center gap-3 mb-4"><img src="/quincena-negocio-icon.png" alt="" width={40} height={40} className="rounded-xl" /><div><div className="text-[11px] font-bold uppercase tracking-widest text-slate-300">Quincena Mi negocio</div><div className="font-bold">Bodega Ana</div></div></div>
-              <div className="text-xs font-bold uppercase tracking-widest text-slate-300">Vendiste hoy</div>
-              <div className="text-5xl font-black my-1 text-[#F5C518]">$128,50</div>
-              {[['Pago móvil', '$65,00', ''], ['Efectivo', '$51,50', ''], ['Fiado · María', '$12,00', 'text-[#FF9A6B]']].map(([k, v, c]) => (
-                <div key={k} className="flex justify-between py-2 border-t border-white/10 text-sm"><span className="text-slate-200">{k}</span><strong className={c}>{v}</strong></div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
 // Para quién y cómo trabajamos van en una sola sección para acortar la página.
 export const ComoTrabajamos = ({ onCotizar }) => (
   <section id="como-trabajamos" className="py-10 md:py-14 bg-white border-t border-gray-100" aria-labelledby="t-como">
@@ -299,16 +187,13 @@ export const ComoTrabajamos = ({ onCotizar }) => (
 );
 
 export const FAQS = [
-  ['¿Qué hace Gigadevs?', 'Desarrollamos software a la medida: sistemas administrativos y contables, páginas web y tiendas en línea, apps móviles para Android y iOS, y soluciones de seguridad para redes y equipos. También creamos productos propios: Quincena VE (personal y para tu negocio), Contax y Criteriseg.'],
+  ['¿Qué hace Gigadevs?', 'Desarrollamos software a la medida: sistemas administrativos y contables, páginas web y tiendas en línea, apps móviles para Android y iOS, y soluciones de seguridad para redes y equipos. También creamos productos propios: Contax y Criteriseg.'],
   ['¿Cómo puedo pagar?', 'En dólares o en bolívares a la tasa BCV del día, por pago móvil, transferencia bancaria, Binance Pay o PayPal. El monto lo acordamos en la cotización, antes de empezar.'],
   ['¿Cuánto tarda un proyecto?', 'Depende del alcance. En la propuesta te damos las fechas de entrega antes de empezar, y te mostramos avances durante el desarrollo.'],
   ['¿El sistema queda siendo mío?', 'Depende de lo que acordemos en la cotización: puede ser una licencia de pago único, con el sistema para siempre y un año de soporte incluido, o una suscripción mensual o anual.'],
   ['¿Trabajan con negocios fuera de Venezuela?', 'Sí. Trabajamos a distancia con clientes de Venezuela y otros países de Latinoamérica.'],
-  ['¿Qué es Quincena VE?', 'Es nuestra app gratis de finanzas personales para quien cobra por quincena o por semana: registra gastos en dólares y moneda local con la tasa del día, controla pagos y deudas, y muestra cuánto te queda hasta el próximo cobro. Funciona en la web y en Android.'],
-  ['¿Quincena VE sirve para mi negocio?', 'Sí. Con Quincena VE para tu negocio, gratis, anotas ventas en bolívares y dólares con la tasa del día, el fiado de tus clientes, los gastos del negocio y el cierre de caja, aparte de tu quincena personal. Negocio Plus (inventario, recibos, Excel para el contador y vendedores) es un plan de pago. Quincena VE no emite facturas fiscales.'],
   ['¿Qué es Contax?', 'Contax® es la marca del ERP web de gestión empresarial de Gigadevs: facturación según la providencia vigente del SENIAT, en bolívares o divisas con la tasa BCV; contabilidad VEN-NIF, libros de compras y ventas, órdenes de compra, inventario, cuentas por cobrar y pagar, y un bot de WhatsApp que toma pedidos y lee órdenes de compra en PDF. Migra tus datos desde Galac, Profit Plus o Excel y prueba los módulos que necesitas gratis por 15 días.'],
   ['¿Qué es Criteriseg?', 'Es nuestro Sistema Integral de Control y Auditoría para contralorías y unidades de auditoría interna: gestiona auditorías administrativas, financieras y de sistemas, redacta los hallazgos con su propio motor de reglas y lleva el informe final por la aprobación del Jefe, el Gerente y el Contralor hasta la firma electrónica. Se instala en la infraestructura de tu organización; escríbenos para una demostración.'],
-  ['¿Cómo entro a mi cuenta de Quincena VE?', 'Desde el botón "Entrar a Quincena VE" de esta página o directamente en la app de Android. Si aún no tienes cuenta, puedes crearla gratis.'],
 ];
 
 export const Faq = () => (

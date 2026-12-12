@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ClipboardCheck, Menu, X, CheckCircle, Server, ShieldCheck, Database, Smartphone, Globe, ChevronRight, MessageCircle, Lock, Mail, Send, Receipt, Package, TrendingUp, BadgeCheck, Clock, KeyRound, Gamepad2, Tractor, ArrowRight } from 'lucide-react';
-import { MisionVision, ComoTrabajamos, Faq, ProductTiles, Statement, quincenaLink } from './sections.jsx';
+import { MisionVision, ComoTrabajamos, Faq, ProductTiles, Statement } from './sections.jsx';
 import { useReveal, useScrollProgress } from './motion.js';
 
 const WHATSAPP = '584242588321';
@@ -17,15 +17,12 @@ const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(te
 
 // Barra: los cuatro productos van en el menú «Productos»; el resto son secciones de la página. «Cotizar» es el botón principal.
 const PRODUCTOS = [
-  ['quincena', 'Quincena VE', 'Finanzas personales en $ y Bs.', '/quincena-icon.png'],
-  ['quincena-negocio', 'Quincena Mi negocio', 'Ventas, fiado y caja en $ y Bs.', '/quincena-negocio-icon.png'],
   ['contax', 'Contax®', 'Facturación, contabilidad e inventario', '/contax-icon.png'],
   ['criteriseg', 'Criteriseg', 'Control y auditoría', '/criteriseg-icono.svg'],
   ['surtia', 'Surtia™', 'Pedidos por WhatsApp con IA', '/marketing/surtia/logo-icono.png'],
 ];
 // Cada producto tiene su propia página; Criteriseg (sin sitio público) lleva a su tarjeta en esta página
 const DESTINO = {
-  quincena: quincenaLink('/', 'menu'), 'quincena-negocio': quincenaLink('/', 'menu-negocio') + '#negocio',
   contax: 'https://contax.gigadevscorp.com/', surtia: 'https://surtia.gigadevscorp.com/',
 };
 const NAV = [
@@ -89,11 +86,6 @@ const SPECS = {
 
 // Proyectos reales (repositorios de Aalejandro996 en GitHub). Solo se enlazan los que tienen una página pública.
 const PROJECTS = [
-  {
-    icon: TrendingUp, name: 'Quincena VE', tag: 'Producto propio', stack: ['Kotlin', 'Python · Flask', 'PWA'],
-    text: 'Finanzas personales por quincena y, ahora, para tu negocio: ventas, fiado y caja en dólares y bolívares con tasa BCV automática. Web instalable y app nativa para Android.',
-    href: quincenaLink('/', 'proyectos'), cta: 'Conocer Quincena VE',
-  },
   {
     icon: ClipboardCheck, name: 'Criteriseg', tag: 'Producto propio', stack: ['Python · Flask', 'PostgreSQL', 'Firma PAdES'],
     text: 'Sistema Integral de Control y Auditoría: auditorías administrativas, financieras y de sistemas, hallazgos redactados por un motor de reglas propio, informe con aprobación por niveles y firma electrónica.',
@@ -275,8 +267,6 @@ const App = () => {
               </button>
               <div className={`absolute right-0 top-full pt-3 transition-all duration-200 ${abierto === 'entrar' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'}`}>
                 <div className="w-64 bg-white rounded-2xl shadow-2xl ring-1 ring-black/5 p-2">
-                  <a href={quincenaLink('/app', 'menu')} className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50"><img src="/quincena-icon.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" /><span><b className="block text-sm text-gray-900">Quincena VE</b><span className="text-xs text-gray-500">Tu cuenta personal</span></span></a>
-                  <a href={quincenaLink('/app', 'menu-negocio') + '#negocio'} className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50"><img src="/quincena-negocio-icon.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" /><span><b className="block text-sm text-gray-900">Quincena Mi negocio</b><span className="text-xs text-gray-500">Ventas y caja</span></span></a>
                   <a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50"><img src="/contax-icon.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" /><span><b className="block text-sm text-gray-900">Contax®</b><span className="text-xs text-gray-500">Tu empresa</span></span></a>
                 </div>
               </div>
@@ -307,8 +297,7 @@ const App = () => {
                 <button key={id} onClick={() => scrollToSection(id)} className={`flex w-full items-center justify-between py-3 font-medium ${activa === id ? 'text-cyan-300' : 'text-white'}`}>{label}<ChevronRight size={16} className="text-blue-300" /></button>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <a href={quincenaLink('/app', 'menu-movil')} className="text-center border border-white/20 text-white text-sm font-semibold py-3 rounded-xl">Entrar a Quincena VE</a>
+            <div className="grid">
               <a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="text-center border border-white/20 text-white text-sm font-semibold py-3 rounded-xl">Entrar a Contax</a>
             </div>
             <button onClick={() => scrollToSection('contacto')} className="block w-full text-center bg-cyan-500 text-blue-950 font-bold py-3 rounded-xl shadow-lg">Cotizar gratis</button>
@@ -329,7 +318,7 @@ const App = () => {
                 Ordena tu negocio.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-cyan-100">Vende más.</span>
               </h1>
               <p className="text-lg md:text-2xl text-blue-100 max-w-2xl mx-auto leading-relaxed mb-8 reveal" style={{ '--d': '160ms' }}>
-                Sistemas administrativos, páginas web y apps móviles. Y nuestros productos: Quincena VE, Contax, Criteriseg y Surtia™.
+                Sistemas administrativos, páginas web y apps móviles. Y nuestros productos: Contax, Criteriseg y Surtia™.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center items-center reveal" style={{ '--d': '240ms' }}>
                 <a href={waLink('Hola Gigadevs Corp, quiero cotizar un proyecto')} target="_blank" rel="noopener noreferrer" className="pill bg-cyan-500 text-blue-950 hover:bg-cyan-400 text-lg px-8">
@@ -492,15 +481,11 @@ const App = () => {
               <Logo size={40} />
               <span className="text-2xl font-black tracking-tight text-white whitespace-nowrap">GIGADEVS <span className="text-cyan-400">CORP</span></span>
             </div>
-            <p className="text-blue-200 max-w-sm text-sm leading-relaxed">Desarrollo de software seguro a la medida en Venezuela: sistemas administrativos, sistemas de auditoría, páginas web y apps móviles. Creadores de Quincena VE, Contax, Criteriseg y Surtia™.</p>
+            <p className="text-blue-200 max-w-sm text-sm leading-relaxed">Desarrollo de software seguro a la medida en Venezuela: sistemas administrativos, sistemas de auditoría, páginas web y apps móviles. Creadores de Contax, Criteriseg y Surtia™.</p>
           </div>
           <div>
             <h3 className="text-white font-bold mb-2">Productos</h3>
             <ul className="space-y-1.5 text-sm text-blue-200">
-              <li><a href={quincenaLink('/', 'footer')} className="hover:text-cyan-400">Quincena VE · finanzas personales</a></li>
-              <li><a href={quincenaLink('/app', 'footer')} className="hover:text-cyan-400">Entrar a Quincena VE</a></li>
-              <li><a href={quincenaLink('/app', 'footer-registro') + '#registro'} className="hover:text-cyan-400">Crear cuenta gratis</a></li>
-              <li><a href={quincenaLink('/app', 'footer-negocio') + '#negocio'} className="hover:text-cyan-400">Quincena VE para tu negocio</a></li>
               <li><a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400">Contax® · facturación y contabilidad</a></li>
               <li><a href="#productos" onClick={(e) => { e.preventDefault(); scrollToSection('productos'); }} className="hover:text-cyan-400">Criteriseg · control y auditoría</a></li>
               <li><a href="https://surtia.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400">Surtia™ · ventas por WhatsApp</a></li>
