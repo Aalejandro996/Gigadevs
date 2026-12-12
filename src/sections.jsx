@@ -30,7 +30,7 @@ export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
   <section id="productos" className="bg-white p-3 md:p-4" aria-label="Nuestros productos">
     <div className="rail md:grid-cols-2 gap-3 md:gap-4">
       <article id="quincena" className="reveal tile tile-brand tile-persona md:col-span-2 relative overflow-hidden rounded-[2rem] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 px-5 py-10 text-center md:text-left">
-        <img src="/contax-persona-icon.png" alt="" width={104} height={104} className="rounded-3xl shadow-xl" />
+        <img src="/contax-persona-icon.png?v=esencial-20261212" alt="" width={104} height={104} className="rounded-3xl shadow-xl" />
         <div className="max-w-xl">
           <h3 className="display text-3xl md:text-4xl">Contax <span className="text-[#16C79A]">Persona</span></h3>
           <p className="text-lg md:text-xl mt-4">Organiza tus ingresos, pagos y metas en dólares y bolívares. Ve cuánto puedes gastar hasta el próximo cobro.</p>
