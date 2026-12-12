@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { CheckCircle, ArrowRight, Smartphone, HandCoins, CalendarCheck, MessagesSquare, ClipboardList, Wrench, LifeBuoy, ChevronDown, Building2, Landmark, ServerCog, Sparkles, FileSignature, Workflow, History, ShieldCheck, BarChart3, ClipboardCheck, PenLine, Receipt, Package, FileSpreadsheet, Users, HardHat, Hammer, Construction } from 'lucide-react';
+import { CheckCircle, ArrowRight, Smartphone, HandCoins, CalendarCheck, MessagesSquare, ClipboardList, Wrench, LifeBuoy, ChevronDown, Building2, Landmark, ServerCog, Sparkles, FileSignature, Workflow, History, ShieldCheck, BarChart3, ClipboardCheck, PenLine, Receipt, Package, FileSpreadsheet, Users } from 'lucide-react';
 
 // Surtia™: asistente de ventas por WhatsApp (producto propio). Marca ™ hasta el registro ante el SAPI.
 const SurtiaMark = ({ size = 56 }) => (
@@ -29,18 +29,16 @@ const Tile = ({ className = '', style = {}, eyebrow, title, sub, children, links
 export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
   <section id="productos" className="bg-white p-3 md:p-4" aria-label="Nuestros productos">
     <div className="rail md:grid-cols-2 gap-3 md:gap-4">
-      <article className="reveal tile tile-brand md:col-span-2 relative overflow-hidden rounded-[2rem] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 px-5 py-10 text-center md:text-left" style={{ '--glow': '#87e64b' }}>
-        <div>
-          <h3 className="display text-3xl md:text-4xl">Contax <span className="text-[#87e64b]">Persona</span></h3>
-          <p className="display text-3xl md:text-5xl max-w-md mt-4">Estamos trabajando en algo nuevo.</p>
-        </div>
-        <div className="relative w-56 h-48 shrink-0" role="img" aria-label="El logo de Contax Persona con casco y martillo en una obra">
-          <Building2 className="absolute bottom-3 left-0 text-white/20" size={130} strokeWidth={1} />
-          <img src="/contax-icon.svg" alt="" width={100} height={100} className="absolute left-14 bottom-6 -rotate-6 shadow-xl rounded-3xl" />
-          <HardHat className="absolute left-10 top-0 -rotate-6 text-amber-300 fill-amber-500" size={112} strokeWidth={1.4} />
-          <Hammer className="absolute right-3 bottom-16 text-white fill-slate-500 -rotate-12" size={66} />
-          <Construction className="absolute bottom-0 right-0 text-amber-300 fill-slate-900" size={68} />
-          <div className="absolute bottom-0 inset-x-0 h-1 rounded-full bg-white/30" />
+      <article id="quincena" className="reveal tile tile-brand tile-persona md:col-span-2 relative overflow-hidden rounded-[2rem] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 px-5 py-10 text-center md:text-left">
+        <img src="/contax-persona-icon.png" alt="" width={104} height={104} className="rounded-3xl shadow-xl" />
+        <div className="max-w-xl">
+          <h3 className="display text-3xl md:text-4xl">Contax <span className="text-[#16C79A]">Persona</span></h3>
+          <p className="text-lg md:text-xl mt-4">Organiza tus ingresos, pagos y metas en dólares y bolívares. Ve cuánto puedes gastar hasta el próximo cobro.</p>
+          <p className="text-sm text-[#DCE8E6] mt-3">Si usabas Quincena VE, entra con la misma cuenta.</p>
+          <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-5">
+            <a href="https://quincena.gigadevscorp.com/app?utm_source=gigadevscorp&utm_medium=referral&utm_campaign=contax_persona" className="pill bg-[#16C79A] text-[#0B2530] hover:brightness-110">Entrar a Contax Persona</a>
+            <a href="https://quincena.gigadevscorp.com/" className="pill border border-white/60 text-white hover:bg-white/10">Conocer la app</a>
+          </div>
         </div>
       </article>
 
