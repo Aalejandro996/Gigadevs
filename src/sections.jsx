@@ -16,8 +16,8 @@ const SurtiaChat = ({ compact = false }) => (
 );
 
 // Mosaico de productos al estilo de la portada de apple.com: cada producto con sus colores.
-const Tile = ({ className = '', style = {}, eyebrow, title, sub, children, links, d = 0, dark = true }) => (
-  <article className={`reveal tile relative overflow-hidden rounded-[2rem] text-center flex flex-col items-center pt-10 md:pt-12 px-6 min-h-[360px] md:min-h-[400px] ${className}`} style={{ ...style, '--d': `${d}ms` }}>
+const Tile = ({ id, className = '', style = {}, eyebrow, title, sub, children, links, d = 0, dark = true }) => (
+  <article id={id} className={`reveal tile relative overflow-hidden rounded-[2rem] text-center flex flex-col items-center pt-10 md:pt-12 px-6 min-h-[360px] md:min-h-[400px] ${className}`} style={{ ...style, '--d': `${d}ms` }}>
     {eyebrow}
     <h3 className="display text-4xl md:text-5xl mt-2">{title}</h3>
     <p className={`text-lg md:text-xl mt-3 max-w-md ${dark ? 'opacity-90' : 'opacity-80'}`}>{sub}</p>
@@ -26,8 +26,9 @@ const Tile = ({ className = '', style = {}, eyebrow, title, sub, children, links
   </article>
 );
 
-export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
+export const ProductTiles = ({ erpDemo, criterisegDemo }) => (
   <section id="productos" className="bg-white p-3 md:p-4" aria-label="Nuestros productos">
+    <h2 className="sr-only">Nuestros productos</h2>
     <div className="rail md:grid-cols-2 gap-3 md:gap-4">
       <article id="quincena" className="reveal tile tile-brand tile-persona md:col-span-2 relative overflow-hidden rounded-[2rem] flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 px-5 py-10 text-center md:text-left">
         <img src="/contax-persona-icon.png?v=esencial-20261212" alt="" width={104} height={104} className="rounded-3xl shadow-xl" />
@@ -61,7 +62,7 @@ export const ProductTiles = ({ erpDemo, criterisegDemo, go }) => (
         <SurtiaChat compact />
       </Tile>
 
-      <Tile className="md:col-span-2 tile-brand" style={{ '--glow': '#6FA8DC' }} d={90}
+      <Tile id="criteriseg" className="md:col-span-2 tile-brand" style={{ '--glow': '#6FA8DC' }} d={90}
         eyebrow={<img src="/criteriseg-icono.svg" alt="" width={56} height={62} className="drop-shadow-lg" />}
         title="Criteriseg" sub="Control y auditoría, de la planificación al informe firmado."
         links={<><a href={criterisegDemo} target="_blank" rel="noopener noreferrer" className="chev text-[#9CC8E0]">Pedir una demostración</a></>}>

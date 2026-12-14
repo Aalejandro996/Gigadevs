@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ClipboardCheck, Menu, X, CheckCircle, Server, ShieldCheck, Database, Smartphone, Globe, ChevronRight, MessageCircle, Lock, Mail, Send, Receipt, Package, TrendingUp, BadgeCheck, Clock, KeyRound, Gamepad2, Tractor, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ClipboardCheck, Menu, X, CheckCircle, Server, ShieldCheck, Database, Smartphone, Globe, ChevronRight, MessageCircle, Mail, Send, Receipt, Package, TrendingUp, BadgeCheck, Clock, KeyRound, Gamepad2, Tractor, ArrowRight } from 'lucide-react';
 import { MisionVision, ComoTrabajamos, Faq, ProductTiles, Statement } from './sections.jsx';
 import { useReveal, useScrollProgress } from './motion.js';
 
@@ -16,13 +16,16 @@ const InstagramIcon = ({ size = 24 }) => (
 const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 // Barra: los cuatro productos van en el menú «Productos»; el resto son secciones de la página. «Cotizar» es el botón principal.
+const PERSONA = 'https://persona.gigadevscorp.com/app';
 const PRODUCTOS = [
+  ['persona', 'Contax Persona', 'Finanzas personales', '/contax-persona-icon.png?v=esencial-20261212'],
   ['contax', 'Contax®', 'Facturación, contabilidad e inventario', '/contax-icon.png'],
   ['criteriseg', 'Criteriseg', 'Control y auditoría', '/criteriseg-icono.svg'],
   ['surtia', 'Surtia™', 'Pedidos por WhatsApp con IA', '/marketing/surtia/logo-icono.png'],
 ];
 // Cada producto tiene su propia página; Criteriseg (sin sitio público) lleva a su tarjeta en esta página
 const DESTINO = {
+  persona: PERSONA,
   contax: 'https://contax.gigadevscorp.com/', surtia: 'https://surtia.gigadevscorp.com/',
 };
 const NAV = [
@@ -137,7 +140,9 @@ const App = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState('contax');
-  const [bcvRate, setBcvRate] = useState(801.17);
+  const [bcvRate, setBcvRate] = useState(null);
+  const [draft, setDraft] = useState('');
+  const lastOpen = useRef({ url: '', time: 0 });
   const [loadingRate, setLoadingRate] = useState(true);
 
   const [contact, setContact] = useState({ name: '', business: '', need: 'Un sistema administrativo', message: '' });
@@ -152,18 +157,27 @@ const App = () => {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    let active = true;
     const fetchBCVRate = async () => {
       try {
-        const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
-        const data = await response.json();
-        if (data && data.promedio) setBcvRate(data.promedio);
+        const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { signal: controller.signal });
+        if (!response.ok) return;
+        const { promedio, fechaActualizacion } = await response.json();
+        const date = new Date(fechaActualizacion);
+        if (active && Number.isFinite(promedio) && promedio > 0 && typeof fechaActualizacion === 'string' && date <= new Date()) {
+          setBcvRate({ value: promedio, date: date.toLocaleDateString('es-VE', { timeZone: 'America/Caracas' }) });
+        }
       } catch {
-        // Sin conexión con la API: se usa la tasa de respaldo.
+        // Sin referencia verificable, se mantiene solo el ejemplo en dólares.
       } finally {
-        setLoadingRate(false);
+        clearTimeout(timer);
+        if (active) setLoadingRate(false);
       }
     };
     fetchBCVRate();
+    return () => { active = false; clearTimeout(timer); controller.abort(); };
   }, []);
 
   // Sección visible (la que cruza la franja bajo la barra) para resaltarla en el menú.
@@ -182,28 +196,52 @@ const App = () => {
     document.addEventListener('click', cerrar); document.addEventListener('keydown', cerrar);
     return () => { document.removeEventListener('click', cerrar); document.removeEventListener('keydown', cerrar) };
   }, [abierto]);
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const closeMenu = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        document.querySelector('[aria-controls="menu-movil"]')?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeMenu);
+    return () => document.removeEventListener('keydown', closeMenu);
+  }, [isMenuOpen]);
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id && [...SECCIONES, 'criteriseg', 'quincena', 'inicio'].includes(id)) {
+      document.getElementById(id)?.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'instant' });
+    }
+  }, []);
   const enProductos = activa === 'productos';
 
-  const abrirProducto = (id) => { setAbierto(''); if (DESTINO[id]) window.open(DESTINO[id], '_blank', 'noopener'); else scrollToSection('productos'); };
+  const abrirProducto = (id) => { setIsMenuOpen(false); setAbierto(''); if (DESTINO[id]) window.open(DESTINO[id], '_blank', 'noopener'); else scrollToSection(id); };
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
-      const y = element.getBoundingClientRect().top + window.pageYOffset - 70;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      element.tabIndex = -1;
+      element.focus({ preventScroll: true });
+      const rail = element.closest('.rail');
+      if (rail) rail.scrollTo({ left: rail.scrollLeft + element.getBoundingClientRect().left - rail.getBoundingClientRect().left - 16 });
+      window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - 80 });
     }
     setIsMenuOpen(false);
     setAbierto('');
   };
 
   const money = (n) => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const rate = loadingRate ? '…' : money(bcvRate);
-  const ves = (usd) => money(usd * bcvRate);
+  const rate = loadingRate ? 'Consultando tasa…' : bcvRate ? `BCV · ${bcvRate.date} · Bs. ${money(bcvRate.value)} por USD` : 'Tasa no disponible';
 
   const contactWhatsApp = (e) => {
     e.preventDefault();
-    const text = `Hola Gigadevs Corp 👋 Soy ${contact.name}${contact.business ? ` de ${contact.business}` : ''}.\n` +
+    const text = `Hola Gigadevs Corp 👋 Soy ${contact.name.trim()}${contact.business ? ` de ${contact.business}` : ''}.\n` +
       `Necesito: ${contact.need}.${contact.message ? `\n\n${contact.message}` : ''}`;
-    window.open(waLink(text), '_blank', 'noopener,noreferrer');
+    const url = waLink(text);
+    const time = Date.now();
+    if (lastOpen.current.url === url && time - lastOpen.current.time < 1500) return;
+    lastOpen.current = { url, time };
+    setDraft(url);
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const field = 'w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500';
@@ -214,29 +252,17 @@ const App = () => {
   return (
     <div className="font-sans text-gray-800 bg-gray-50 antialiased overflow-x-hidden selection:bg-cyan-500 selection:text-blue-950">
 
-      {/* --- BOTÓN FLOTANTE WHATSAPP --- */}
-      <a
-        href={waLink('Hola, quiero información sobre los servicios de Gigadevs Corp')}
-        target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp"
-        className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl z-40 hover:bg-green-600 hover:scale-110 transition-all duration-300 flex items-center justify-center group"
-      >
-        <MessageCircle size={30} />
-        <span className="absolute right-16 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          ¡Escríbenos! 💬
-        </span>
-      </a>
-
       {/* --- ENCABEZADO --- */}
       <header className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-blue-950/85 glass py-2 border-b border-white/10 shadow-lg shadow-blue-950/30' : 'bg-blue-950 py-3'}`}>
         <div className="container mx-auto px-4 flex items-center gap-4">
-          <a href="#inicio" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center gap-2.5 flex-shrink-0" aria-label="Gigadevs Corp, inicio">
+          <a href="#inicio" onClick={(e) => { e.preventDefault(); scrollToSection('inicio'); }} className="flex items-center gap-2.5 flex-shrink-0" aria-label="Gigadevs Corp, inicio">
             <Logo size={scrolled ? 38 : 44} />
             <span className="text-lg sm:text-xl font-black tracking-tight text-white whitespace-nowrap">GIGADEVS <span className="text-cyan-400">CORP</span></span>
           </a>
 
           <nav className="hidden lg:flex items-center gap-1 mx-auto text-sm font-medium text-blue-100 whitespace-nowrap" aria-label="Secciones">
             <div className="relative" data-menu>
-              <button onClick={() => setAbierto(abierto === 'productos' ? '' : 'productos')} aria-expanded={abierto === 'productos'} aria-haspopup="true"
+              <button onClick={() => setAbierto(abierto === 'productos' ? '' : 'productos')} aria-expanded={abierto === 'productos'}
                 className={`nav-link flex items-center gap-1 ${enProductos ? 'activo' : ''}`}>
                 Productos <ChevronRight size={14} className={`transition-transform ${abierto === 'productos' ? '-rotate-90' : 'rotate-90'}`} />
               </button>
@@ -261,12 +287,13 @@ const App = () => {
 
           <div className="hidden lg:flex items-center gap-2 whitespace-nowrap ml-auto lg:ml-0">
             <div className="relative" data-menu>
-              <button onClick={() => setAbierto(abierto === 'entrar' ? '' : 'entrar')} aria-expanded={abierto === 'entrar'} aria-haspopup="true"
+              <button onClick={() => setAbierto(abierto === 'entrar' ? '' : 'entrar')} aria-expanded={abierto === 'entrar'}
                 className="flex items-center gap-1 px-3.5 py-2 rounded-full text-sm font-semibold text-white hover:bg-white/10 transition-colors">
                 <KeyRound size={15} className="text-cyan-300" /> Entrar <ChevronRight size={14} className={`transition-transform ${abierto === 'entrar' ? '-rotate-90' : 'rotate-90'}`} />
               </button>
               <div className={`absolute right-0 top-full pt-3 transition-all duration-200 ${abierto === 'entrar' ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'}`}>
                 <div className="w-64 bg-white rounded-2xl shadow-2xl ring-1 ring-black/5 p-2">
+                  <a href={PERSONA} className="block p-2.5 rounded-xl hover:bg-gray-50 text-sm font-bold text-gray-900">Contax Persona</a>
                   <a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-gray-50"><img src="/contax-icon.png" alt="" width={32} height={32} className="w-8 h-8 rounded-lg" /><span><b className="block text-sm text-gray-900">Contax®</b><span className="text-xs text-gray-500">Tu empresa</span></span></a>
                 </div>
               </div>
@@ -279,7 +306,7 @@ const App = () => {
           </button>
         </div>
 
-        <div id="menu-movil" className={`lg:hidden absolute w-full bg-blue-950 shadow-2xl transition-all duration-300 border-b border-blue-900 overflow-y-auto ${isMenuOpen ? 'max-h-[85vh] opacity-100 py-4' : 'max-h-0 opacity-0 overflow-hidden py-0'}`}>
+        <div id="menu-movil" hidden={!isMenuOpen} className={`lg:hidden absolute w-full bg-blue-950 shadow-2xl transition-all duration-300 border-b border-blue-900 overflow-y-auto ${isMenuOpen ? 'max-h-[85vh] opacity-100 py-4' : 'max-h-0 opacity-0 overflow-hidden py-0'}`}>
           <div className="px-5 space-y-4">
             <div>
               <p className="eyebrow text-cyan-400 text-xs mb-2">Productos</p>
@@ -298,15 +325,29 @@ const App = () => {
               ))}
             </div>
             <div className="grid">
+              <a href={PERSONA} className="text-center border border-white/20 text-white text-sm font-semibold py-3 rounded-xl">Entrar a Contax Persona</a>
               <a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="text-center border border-white/20 text-white text-sm font-semibold py-3 rounded-xl">Entrar a Contax</a>
             </div>
             <button onClick={() => scrollToSection('contacto')} className="block w-full text-center bg-cyan-500 text-blue-950 font-bold py-3 rounded-xl shadow-lg">Cotizar gratis</button>
-            <p className="text-xs text-cyan-400/80 font-mono text-center"><Lock size={11} className="inline text-green-400" /> Tasa BCV de hoy: Bs. {rate}</p>
+            <p className="text-xs text-cyan-400/80 font-mono text-center">{rate}</p>
           </div>
         </div>
       </header>
 
       <main>
+      {/* --- BOTÓN FLOTANTE WHATSAPP --- */}
+      <a
+        href={waLink('Hola, quiero información sobre los servicios de Gigadevs Corp')}
+        target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp"
+        className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl z-40 hover:bg-green-600 hover:scale-110 transition-all duration-300 flex items-center justify-center group"
+      >
+        <MessageCircle size={30} />
+        <span className="absolute right-16 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+          ¡Escríbenos! 💬
+        </span>
+      </a>
+
+
         {/* --- PORTADA: titular grande y panel que se endereza al bajar (estilo apple.com) --- */}
         <section id="inicio" data-scroll="hero" className="relative pt-28 md:pt-32 pb-12 md:pb-16 bg-blue-950 overflow-hidden text-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-900 via-blue-950 to-blue-950"></div>
@@ -336,7 +377,7 @@ const App = () => {
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                   <div className="bg-blue-50 rounded-2xl p-4"><div className="text-xs text-gray-500 font-semibold">Ventas de hoy</div><div className="text-2xl md:text-3xl font-black text-blue-950">$1.284</div><div className="text-xs text-green-600 font-bold">+12% vs. ayer</div></div>
-                  <div className="bg-cyan-50 rounded-2xl p-4"><div className="text-xs text-gray-500 font-semibold">En bolívares</div><div className="text-lg sm:text-2xl md:text-3xl font-black text-blue-950 whitespace-nowrap">Bs. {ves(1284).split(',')[0]}</div><div className="text-xs text-gray-500">Tasa BCV del día</div></div>
+                  <div className="bg-cyan-50 rounded-2xl p-4"><div className="text-xs text-gray-500 font-semibold">En bolívares</div><div className="text-lg sm:text-2xl md:text-3xl font-black text-blue-950 whitespace-nowrap">{bcvRate ? `Bs. ${Math.round(1284 * bcvRate.value).toLocaleString('es-VE')}` : '—'}</div><div className="text-xs text-gray-500">{bcvRate ? `BCV · ${bcvRate.date}` : rate}</div></div>
                   <div className="bg-emerald-50 rounded-2xl p-4 hidden md:block"><div className="text-xs text-gray-500 font-semibold">Fiado por cobrar</div><div className="text-3xl font-black text-blue-950">$86</div><div className="text-xs text-gray-500">4 clientes</div></div>
                   <div className="bg-indigo-50 rounded-2xl p-4 hidden md:block"><div className="text-xs text-gray-500 font-semibold">Facturas del mes</div><div className="text-3xl font-black text-blue-950">128</div><div className="text-xs text-gray-500">Con número de control</div></div>
                 </div>
@@ -364,7 +405,6 @@ const App = () => {
         <ProductTiles
           erpDemo={waLink('Hola Gigadevs Corp 👋 Quiero probar Contax gratis 15 días (facturación e inventario).')}
           criterisegDemo={waLink('Hola Gigadevs Corp 👋 Quiero una demostración de Criteriseg, el sistema de control y auditoría.')}
-          go={scrollToSection}
         />
 
         <Statement />
@@ -444,14 +484,14 @@ const App = () => {
                 </div>
               </div>
 
-              <form onSubmit={contactWhatsApp} className="reveal bg-white rounded-[2rem] p-6 md:p-8 shadow-xl border border-gray-100 space-y-3" style={{ '--d': '120ms' }}>
+              <form onChange={() => setDraft('')} onSubmit={contactWhatsApp} className="reveal bg-white rounded-[2rem] p-6 md:p-8 shadow-xl border border-gray-100 space-y-3" style={{ '--d': '120ms' }}>
                 <div>
                   <label htmlFor="c-name" className="block text-sm font-bold text-gray-700 mb-1">Tu nombre</label>
-                  <input id="c-name" required value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" className={field} />
+                  <input id="c-name" required pattern=".*\S.*" title="Escribe tu nombre" maxLength={100} value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" className={field} />
                 </div>
                 <div>
                   <label htmlFor="c-business" className="block text-sm font-bold text-gray-700 mb-1">Tu negocio <span className="font-normal text-gray-400">(opcional)</span></label>
-                  <input id="c-business" value={contact.business} onChange={(e) => setContact({ ...contact, business: e.target.value })} autoComplete="organization" className={field} />
+                  <input id="c-business" maxLength={120} value={contact.business} onChange={(e) => setContact({ ...contact, business: e.target.value })} autoComplete="organization" className={field} />
                 </div>
                 <div>
                   <label htmlFor="c-need" className="block text-sm font-bold text-gray-700 mb-1">¿Qué necesitas?</label>
@@ -461,12 +501,15 @@ const App = () => {
                 </div>
                 <div>
                   <label htmlFor="c-msg" className="block text-sm font-bold text-gray-700 mb-1">Cuéntanos un poco más <span className="font-normal text-gray-400">(opcional)</span></label>
-                  <textarea id="c-msg" rows={3} value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={field} />
+                  <textarea id="c-msg" maxLength={600} rows={3} value={contact.message} onChange={(e) => setContact({ ...contact, message: e.target.value })} className={field} />
                 </div>
-                <button type="submit" className="pill w-full py-3.5 bg-green-500 text-white hover:bg-green-600 shadow-lg">
-                  <Send size={18} /> Enviar por WhatsApp
+                <button type="submit" className="pill w-full py-3.5 bg-green-700 text-white hover:bg-green-800 shadow-lg">
+                  <Send size={18} /> Preparar mensaje en WhatsApp
                 </button>
-                <p className="text-xs text-gray-500 text-center">Se abrirá WhatsApp con tu mensaje listo. Esta página no guarda tus datos.</p>
+                <p className="text-xs text-gray-500 text-center">Confirma el envío en WhatsApp. Esta página no guarda tus datos.</p>
+                <div role="status" className="text-center text-sm">
+                  {draft && <a href={draft} rel="noreferrer" className="underline text-blue-900">Si WhatsApp no se abrió, continúa aquí</a>}
+                </div>
               </form>
             </div>
           </div>
@@ -487,7 +530,8 @@ const App = () => {
             <h3 className="text-white font-bold mb-2">Productos</h3>
             <ul className="space-y-1.5 text-sm text-blue-200">
               <li><a href="https://contax.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400">Contax® · facturación y contabilidad</a></li>
-              <li><a href="#productos" onClick={(e) => { e.preventDefault(); scrollToSection('productos'); }} className="hover:text-cyan-400">Criteriseg · control y auditoría</a></li>
+              <li><a href={PERSONA} className="hover:text-cyan-400">Contax Persona · finanzas personales</a></li>
+              <li><a href="#criteriseg" onClick={(e) => { e.preventDefault(); scrollToSection('criteriseg'); }} className="hover:text-cyan-400">Criteriseg · control y auditoría</a></li>
               <li><a href="https://surtia.gigadevscorp.com/" target="_blank" rel="noopener noreferrer" className="hover:text-cyan-400">Surtia™ · ventas por WhatsApp</a></li>
             </ul>
           </div>
